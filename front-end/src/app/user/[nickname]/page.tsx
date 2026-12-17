@@ -66,7 +66,7 @@ export default function Profile() {
         );
 
         if (res.data !== null && Array.isArray(res.data)) {
-          const posts: IPostsFetch[] = res.data;
+          const posts: IGetPosts[] = res.data;
           const sortedPosts = posts.sort((postA, postB) => {
             const dateComparison = postB.createdDate.localeCompare(
               postA.createdDate
