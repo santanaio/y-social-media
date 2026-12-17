@@ -1,183 +1,113 @@
 <p align="center">
-  <img src="./front-end/public/icons/y-purple.webp" width="200">
+  <img src="./front-end/public/icons/y-purple.webp" width="120" alt="Y Social Media">
 </p>
 
-<h3 align="center">Y Social Media</h3>
+<h1 align="center">Y Social Media</h1>
 
-<div align="center">
+<p align="center">
 
-[![Status](https://img.shields.io/badge/status-active-success.svg)](https://github.com/antonioclp/y-social-mediay)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/antonioclp/y-social-media.svg)](https://github.com/antonioclp/y-social-media)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](/LICENSE)
+![linguagem](https://img.shields.io/badge/linguagem-TypeScript-3178C6?logo=typescript&logoColor=white)
+![stack](https://img.shields.io/badge/stack-Next.js-000000?logo=nextdotjs&logoColor=white)
+![stack](https://img.shields.io/badge/stack-Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
+![stack](https://img.shields.io/badge/stack-MySQL-4479A1?logo=mysql&logoColor=white)
+![status](https://img.shields.io/badge/status-em%20desenvolvimento-DBAB09)
 
-</div>
+</p>
 
-> [!NOTE]\
-> Project that acts as a social media.
+> Rede social full stack inspirada no X (Twitter): cadastro, login, perfil, publicações e comentários.
 
-### Usage
+## Funcionalidades
+
+- Cadastro e login de usuários
+- Edição de perfil e biografia
+- Criação e listagem de publicações
+- Comentários em publicações
+- Página de perfil com as publicações do usuário
+
+## Tecnologias
+
+| Camada | Tecnologias |
+| --- | --- |
+| Front-end | Next.js 14, React 18, TypeScript |
+| Back-end | Java 17, Spring Boot 3, Spring Data JPA |
+| Banco de dados | MySQL 8 (Docker Compose) |
+
+## Estrutura
+
+| Diretório | Descrição |
+| --- | --- |
+| `front-end/` | Aplicação Next.js |
+| `back-end/` | API REST em Spring Boot |
+
+## Rotas da API
+
+### Usuários
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| POST | `/register/user` | Cadastra um usuário |
+| POST | `/login/user` | Autentica um usuário |
+| GET | `/users` | Lista os usuários |
+| PUT | `/update/user` | Atualiza um usuário |
+| DELETE | `/delete/user` | Remove um usuário |
+
+### Publicações
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| POST | `/create/post` | Cria uma publicação |
+| GET | `/posts` | Lista as publicações |
+| GET | `/posts/{nickname}` | Lista as publicações de um usuário |
+
+### Comentários
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| POST | `/create/comment` | Cria um comentário |
+| GET | `/comments/post/{id}` | Lista os comentários de uma publicação |
+
+## Requisitos
+
+- Node.js 18.17 ou superior
+- Java 17 e Maven
+- Docker e Docker Compose
+
+## Como executar
 
 ```bash
-git clone git@github.com:antonioclp/y-social-media.git
-
+git clone https://github.com/antonioclp/y-social-media.git
 cd y-social-media
 ```
 
-#### Front-end
-
-> Node version 16 or higher.
+Back-end (sobe o MySQL e a API):
 
 ```bash
-npm run front
+cd back-end
+docker compose up -d
+./mvnw spring-boot:run
 ```
 
-#### Back-end
-
-> Use docker and docker-compose.
+Front-end, em outro terminal:
 
 ```bash
-npm run back
+cd front-end
+npm install
+npm run dev
 ```
 
----
+O front-end abre em `http://localhost:3000`.
 
-### Users route
+## Testes
 
-| Route                    | Usage                                         |
-| ------------------------ | --------------------------------------------- |
-| **POST: /register/user** | @RequestBody register a user with a json body |
-| **POST: /login/user**    | @RequestBody login with a json body           |
-| **GET: /users**          | get all users                                 |
-| **PUT: /updadte/user**   | update user with a json body                  |
-| **DELETE: /delete/user** | delete a user that want to be delete          |
-
-### Posts route
-
-| Route                      | Usage                                  |
-| -------------------------- | -------------------------------------- |
-| **POST: /create/post**     | @RequestBody create a new post by user |
-| **GET: /posts**            | get all posts                          |
-| **GET: /posts/{nickname}** | get posts by user nickname             |
-
-### Comments route
-
-| Route                      | Usage                                  |
-| -------------------------- | -------------------------------------- |
-| **POST: /create/comment**     | @RequestBody create a new coment by user |
-| **GET: /comments/post/{id}**            | get all comments in post by id                          |
-
-
----
-
-### Types
-
-> This project have types in `/front-end/src/app/utils`
+Os testes do back-end precisam do MySQL do `docker compose` em execução:
 
 ```bash
-utils/
-|-interfaces/
-|-types/
+cd back-end
+./mvnw test
 ```
 
-**`types/`**
+## Autoria
 
-```ts
-export type FetchOption =
-  | "create-post"
-  | "read-user-posts"
-  | "read-all-posts"
-  | "read-comments-by-post"
-  | "create-comment"
-export type Endpoints =
-  | "create/post"
-  | `posts/${string}`
-  | "posts"
-  | `comments/post/${string}`
-  | `create/comment`;
-```
+Desenvolvido por **Antonio Santana**.
 
-**`interfaces/`**
-
-```ts
-import { Endpoints, FetchOption } from "../types";
-
-export interface IUser {
-  userId?: number;
-  email?: string;
-  password?: string;
-  nickname?: string;
-  username?: string;
-  bio?: string;
-}
-
-export interface IRegisterForm {
-  email: string;
-  password: string;
-  nickname: string;
-  username: string;
-  birthday: string;
-  confirmPassword: string;
-}
-
-export interface IErrors {
-  activate: boolean;
-  message: string;
-}
-
-export interface IGenericFetch {
-  option: FetchOption;
-  endpoint: Endpoints;
-  method: string;
-}
-
-export interface IPostsFetch {
-  message: string;
-  createdDate: string;
-  createdTime: string;
-  user: IUser;
-}
-
-export interface IGetPosts {
-  postId: number;
-  message: string;
-  createdDate: string;
-  createdTime: string;
-  user: IUser;
-}
-
-export interface IUpdate {
-  email: string;
-  password: string;
-  username?: string;
-  nickname?: string;
-  bio?: string;
-}
-
-export interface IGetComments {
-  commentId: number;
-  message: string;
-  createdDate: string;
-  createdTime: string;
-  postId: number;
-  user: IUser;
-}
-
-export interface IGenericResponse {
-  message: string;
-  status: number;
-  data: IUser | IPostsFetch | IGetPosts | IGetComments | null;
-}
-
-export interface IComment {
-  message: string;
-  createdDate: string;
-  createdTime: string;
-  user: {
-    userId: number;
-  };
-  post: {
-    postId: number;
-  };
-}
-
-```
+[LinkedIn](https://www.linkedin.com/in/antoniosgn/) · [GitHub](https://github.com/antonioclp)
